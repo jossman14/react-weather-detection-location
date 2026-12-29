@@ -1,68 +1,60 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Season
 
-## Available Scripts
+A one-page weather dashboard: current conditions, the next 24 hours, seven days ahead and air
+quality for your location or any city. React and Vite, data from
+[Open-Meteo](https://open-meteo.com/). No API key, no backend.
 
-In the project directory, you can run:
+## Run
 
-### `npm start`
+Needs Node 22.22+, 24.15+ or 26+.
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```sh
+npm ci
+npm start         # http://localhost:3000
+```
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+| Command | What it does |
+|---|---|
+| `npm test` | Vitest and Testing Library; every API call is mocked |
+| `npx vitest run --coverage` | The same tests with a coverage report |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build in `build/` |
+| `npm run preview` | Serves the build locally |
 
-### `npm test`
+There are no environment variables. The build expects to be served from the root of a domain;
+for a sub-path set `base` in `vite.config.js` and make the absolute paths in `index.html`,
+`src/Dashboard.css` and the `og:image` tag match. Geolocation only works over HTTPS or on
+localhost.
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Privacy
 
-### `npm run build`
+- The browser is asked for the location only when you press "Use my location", or on load if you
+  have already granted permission.
+- Coordinates are rounded to two decimals (about 1 km) and sent only to Open-Meteo.
+- Nothing is stored unless you tick "Remember this location on this device". It is then kept in
+  `localStorage` under `season.location`; unticking removes it.
+- The production build carries a Content-Security-Policy that only allows the three Open-Meteo
+  hosts. A `<meta>` policy cannot set `frame-ancestors`; add that header at the host if needed.
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Layout
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+```
+src/Dashboard.jsx     screen state: chosen place, location errors, remember option
+src/useForecast.js    loads weather and air quality, cancels stale requests, refreshes
+src/api.js            the three Open-Meteo calls, 10 s timeout, response checks
+src/location.js       geolocation and the saved place
+src/Forecast.jsx      current, hourly, daily and detail sections
+src/PlacePicker.jsx   location button and city search
+src/format.js         units, rounding, labels and location-local time
+src/conditions.jsx    WMO weather codes and icons
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Times are shown in the zone of the place being viewed, not of the device. A missing value is
+shown as "—", never as zero.
 
-### `npm run eject`
+## Data
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Weather, air quality and place search by Open-Meteo, licensed CC BY 4.0. The free API is for
+non-commercial use; see [their terms](https://open-meteo.com/en/terms).
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+More: [security audit](docs/SECURITY_AUDIT.md), [research notes](docs/RESEARCH.md).
