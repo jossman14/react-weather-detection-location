@@ -1,0 +1,8 @@
+# The site is deployed by Netlify. The old Create React App settings no longer
+# apply: Vite needs a current Node and still writes to build/.
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "24"
