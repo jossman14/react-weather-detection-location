@@ -90,6 +90,7 @@ button:disabled { cursor: progress; opacity: 0.65; }
 .results button { width: 100%; text-align: left; padding: 0.5rem 0.75rem; }
 
 .loading { padding: 3rem 0; color: var(--muted); text-align: center; }
+.art { display: block; width: min(14rem, 60%); height: auto; margin: 0.5rem auto 1rem; }
 .alert { border: 1px solid var(--warm); border-left-width: 0.375rem; border-radius: 0.5rem; background: var(--surface); padding: 0.75rem 1rem; margin-bottom: 1rem; }
 div.alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
 

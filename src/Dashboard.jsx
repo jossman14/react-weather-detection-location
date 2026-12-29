@@ -138,7 +138,10 @@ function Dashboard() {
       <main>
         {problem && <p className="alert" role="alert">{problem}</p>}
         {!place && !checking && (
-          <p className="lead">Share your location or search for a city to see the forecast.</p>
+          <>
+            <img className="art" src={`${import.meta.env.BASE_URL}illustration-location.svg`} alt="" width="280" height="180" />
+            <p className="lead">Share your location or search for a city to see the forecast.</p>
+          </>
         )}
         {((!place && !checking) || picking) && (
           <PlacePicker onChoose={chooseByHand} onLocate={locateByHand} locating={locating} autoFocus={picking} />
@@ -150,6 +153,9 @@ function Dashboard() {
           </p>
         )}
 
+        {failure && !data && (
+          <img className="art" src={`${import.meta.env.BASE_URL}illustration-error.svg`} alt="" width="280" height="180" />
+        )}
         {failure && (
           <div className="alert" role="alert">
             <p>
